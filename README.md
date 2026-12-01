@@ -40,4 +40,8 @@ pnpm dev
 | `apps/server` | 书库、认证、同步、文件存储和维护命令 |
 | `packages/shared` | API、数据结构和校验规则 |
 
+## 许可证
+
+项目自有代码采用 [MIT 许可证](LICENSE)。
+
 第三方阅读引擎、字体和测试书样使用各自的许可证。见 [foliate-js](vendor/foliate-js/LICENSE)、[思源宋体](vendor/fonts/noto-serif-sc/LICENSE)、[霞鹜文楷](vendor/fonts/lxgw-wenkai/LICENSE) 和 [测试素材说明](tests/fixtures/epub/README.md)。
