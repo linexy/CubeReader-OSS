@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "types": ["node"] },
+  "include": [
+    "scripts/**/*.ts",
+    "tests/**/*.ts",
+    "apps/web/src/reader/engine/foliate/vendor.d.ts",
+    "vitest.config.ts",
+    "playwright.config.ts",
+    "playwright.container.config.ts"
+  ]
+}

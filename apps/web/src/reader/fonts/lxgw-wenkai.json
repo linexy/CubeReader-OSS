@@ -1,0 +1,148 @@
+{
+  "id": "app-lxgw-wenkai",
+  "family": "CubeReader WenKai",
+  "source": "https://github.com/lxgw/LxgwWenKai/releases/download/v1.522/LXGWWenKai-Regular.ttf",
+  "sourceSha256": "39ad71264b588165b469e35e6afb162a378dacd1f95348160240ba9038ac3009",
+  "license": "OFL-1.1",
+  "codepoints": 46490,
+  "files": [
+    {
+      "url": "/assets/fonts/2fb06f862b73b3fb18fb2adef70b4e1ca52ec741e4fb4f23f637bb27fa1e89d7.woff2",
+      "sha256": "2fb06f862b73b3fb18fb2adef70b4e1ca52ec741e4fb4f23f637bb27fa1e89d7",
+      "bytes": 94440,
+      "unicodeRange": "U+20-2469"
+    },
+    {
+      "url": "/assets/fonts/d94929bd2e79136b9185cea379422697ce07f7502ee7857b4323ce58bf15cc6d.woff2",
+      "sha256": "d94929bd2e79136b9185cea379422697ce07f7502ee7857b4323ce58bf15cc6d",
+      "bytes": 248576,
+      "unicodeRange": "U+246A-34B4"
+    },
+    {
+      "url": "/assets/fonts/59ecff95313ca148518493aca9ecf3395413e6cd0d29e9b38b64309e257471d5.woff2",
+      "sha256": "59ecff95313ca148518493aca9ecf3395413e6cd0d29e9b38b64309e257471d5",
+      "bytes": 605664,
+      "unicodeRange": "U+34B5-3CB4"
+    },
+    {
+      "url": "/assets/fonts/43e00b6b6ee8bb5e605b3d27c2c98abe0972c38099a29652b0ae317455260504.woff2",
+      "sha256": "43e00b6b6ee8bb5e605b3d27c2c98abe0972c38099a29652b0ae317455260504",
+      "bytes": 642320,
+      "unicodeRange": "U+3CB5-44B4"
+    },
+    {
+      "url": "/assets/fonts/7e0704dedebc6d0f33f2def6bee2f1b27f2558867b384ce8bb19ac795e018ed8.woff2",
+      "sha256": "7e0704dedebc6d0f33f2def6bee2f1b27f2558867b384ce8bb19ac795e018ed8",
+      "bytes": 725260,
+      "unicodeRange": "U+44B5-4CB4"
+    },
+    {
+      "url": "/assets/fonts/ed7bc622f9c83ae8c21e6ea0a124f71c931a9a77396bac60d7b857d77a98fe18.woff2",
+      "sha256": "ed7bc622f9c83ae8c21e6ea0a124f71c931a9a77396bac60d7b857d77a98fe18",
+      "bytes": 478300,
+      "unicodeRange": "U+4CB5-54B4"
+    },
+    {
+      "url": "/assets/fonts/0cce638ba15e1ad7a16ffa364b15ec19170cdae2df4e0a5597bbd2f757d24232.woff2",
+      "sha256": "0cce638ba15e1ad7a16ffa364b15ec19170cdae2df4e0a5597bbd2f757d24232",
+      "bytes": 527172,
+      "unicodeRange": "U+54B5-5CB4"
+    },
+    {
+      "url": "/assets/fonts/19a34f3239f9221c284377470c60312de6aa6a18bd61a93fb4859a89781ade5f.woff2",
+      "sha256": "19a34f3239f9221c284377470c60312de6aa6a18bd61a93fb4859a89781ade5f",
+      "bytes": 530080,
+      "unicodeRange": "U+5CB5-64B4"
+    },
+    {
+      "url": "/assets/fonts/a6a7d58ca726c48241ad083b239b0ec0db5a6e7434aa34b8a925648e22b283c0.woff2",
+      "sha256": "a6a7d58ca726c48241ad083b239b0ec0db5a6e7434aa34b8a925648e22b283c0",
+      "bytes": 557120,
+      "unicodeRange": "U+64B5-6CB4"
+    },
+    {
+      "url": "/assets/fonts/96e068b9b796e507e5187b65f0101799e1c96fbcf6611f4d8825fb912cbb50a4.woff2",
+      "sha256": "96e068b9b796e507e5187b65f0101799e1c96fbcf6611f4d8825fb912cbb50a4",
+      "bytes": 552816,
+      "unicodeRange": "U+6CB5-74B4"
+    },
+    {
+      "url": "/assets/fonts/54b574e8e401e6e6fe5311370dc0cfe57cea67e138310863e17d471d92797a43.woff2",
+      "sha256": "54b574e8e401e6e6fe5311370dc0cfe57cea67e138310863e17d471d92797a43",
+      "bytes": 559368,
+      "unicodeRange": "U+74B5-7CB4"
+    },
+    {
+      "url": "/assets/fonts/49884b0b266d11a8462bf9a521532a63760e21067beda7481cd0e796263b65b4.woff2",
+      "sha256": "49884b0b266d11a8462bf9a521532a63760e21067beda7481cd0e796263b65b4",
+      "bytes": 549308,
+      "unicodeRange": "U+7CB5-84B4"
+    },
+    {
+      "url": "/assets/fonts/7e0692af6db97c25ef49db25bcd8395fd7abb7ea88e1f50df6269c986bb0375d.woff2",
+      "sha256": "7e0692af6db97c25ef49db25bcd8395fd7abb7ea88e1f50df6269c986bb0375d",
+      "bytes": 612452,
+      "unicodeRange": "U+84B5-8CB4"
+    },
+    {
+      "url": "/assets/fonts/bc7973f9de2bfc7f6467772dc6813ea59f0a078467c691f285c9105832ed9ae4.woff2",
+      "sha256": "bc7973f9de2bfc7f6467772dc6813ea59f0a078467c691f285c9105832ed9ae4",
+      "bytes": 575768,
+      "unicodeRange": "U+8CB5-94B4"
+    },
+    {
+      "url": "/assets/fonts/fa415030cc0f380683f14d3154786ac4c46a73f56a3712d8779a5052c39982ca.woff2",
+      "sha256": "fa415030cc0f380683f14d3154786ac4c46a73f56a3712d8779a5052c39982ca",
+      "bytes": 607888,
+      "unicodeRange": "U+94B5-9CB4"
+    },
+    {
+      "url": "/assets/fonts/6847ac76cc7f3d7b62b21d837ec86c573a98e75f11c1def120b6ad3dfe4f9be8.woff2",
+      "sha256": "6847ac76cc7f3d7b62b21d837ec86c573a98e75f11c1def120b6ad3dfe4f9be8",
+      "bytes": 324132,
+      "unicodeRange": "U+9CB5-B074"
+    },
+    {
+      "url": "/assets/fonts/19e940ebc34cdf0813609a8bc92face368193e3e4a29839941dc4569fffe4fbd.woff2",
+      "sha256": "19e940ebc34cdf0813609a8bc92face368193e3e4a29839941dc4569fffe4fbd",
+      "bytes": 53480,
+      "unicodeRange": "U+B075-B874"
+    },
+    {
+      "url": "/assets/fonts/030014095a93e18afab1be84f7bbcbcb66a7ae1451df863dc8e4518d00a87cdb.woff2",
+      "sha256": "030014095a93e18afab1be84f7bbcbcb66a7ae1451df863dc8e4518d00a87cdb",
+      "bytes": 56544,
+      "unicodeRange": "U+B875-C074"
+    },
+    {
+      "url": "/assets/fonts/aac6a17a309eeb823f30714422eda0cf07b64119877d65ee145e7d03f9be38b2.woff2",
+      "sha256": "aac6a17a309eeb823f30714422eda0cf07b64119877d65ee145e7d03f9be38b2",
+      "bytes": 55772,
+      "unicodeRange": "U+C075-C874"
+    },
+    {
+      "url": "/assets/fonts/b8b8f430bbd539637da6633bb7f48f6e6981445907d60a0a530171be3a772aa5.woff2",
+      "sha256": "b8b8f430bbd539637da6633bb7f48f6e6981445907d60a0a530171be3a772aa5",
+      "bytes": 55860,
+      "unicodeRange": "U+C875-D074"
+    },
+    {
+      "url": "/assets/fonts/8f4f557453776e0cff5d9fc46cf25b4272033cc82f3e43a4e629bbc5a04ece0c.woff2",
+      "sha256": "8f4f557453776e0cff5d9fc46cf25b4272033cc82f3e43a4e629bbc5a04ece0c",
+      "bytes": 138800,
+      "unicodeRange": "U+D075-F9C5"
+    },
+    {
+      "url": "/assets/fonts/ca4332f28659de28317a732cb4b7e1338b3c749264c8f03b8b7b0a9cdba2afb0.woff2",
+      "sha256": "ca4332f28659de28317a732cb4b7e1338b3c749264c8f03b8b7b0a9cdba2afb0",
+      "bytes": 506240,
+      "unicodeRange": "U+F9C6-277F0"
+    },
+    {
+      "url": "/assets/fonts/b897a3d90f7ad93e3000bd91f48c4351dea31bc2c4ec3e5deac6afaddd8091d9.woff2",
+      "sha256": "b897a3d90f7ad93e3000bd91f48c4351dea31bc2c4ec3e5deac6afaddd8091d9",
+      "bytes": 452664,
+      "unicodeRange": "U+278B2-FFFFD"
+    }
+  ]
+}

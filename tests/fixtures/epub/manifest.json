@@ -1,0 +1,23 @@
+[
+  {
+    "name": "chinese.epub",
+    "sha256": "60890f37a8790ef52b4fec7aa6fd92e8866df39ebb32e94857eabebbc77f9e3c",
+    "bytes": 2683,
+    "source": "scripts/generate-fixtures.ts",
+    "license": "CC0-1.0, generated test content"
+  },
+  {
+    "name": "english-epub2.epub",
+    "sha256": "e38057a3ce5178065014ab1859f541aeb523f8aaf52da8f105deab423fde20e9",
+    "bytes": 1648,
+    "source": "scripts/generate-fixtures.ts",
+    "license": "CC0-1.0, generated test content"
+  },
+  {
+    "name": "typography-overlay.epub",
+    "sha256": "7d2b8b253833f173689109e8ff114733e4a365bab6b10c44e0db9624bdc55d34",
+    "bytes": 24801,
+    "source": "scripts/generate-fixtures.ts",
+    "license": "CC0-1.0 generated content; Noto Serif SC font under OFL-1.1 (license embedded)"
+  }
+]

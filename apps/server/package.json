@@ -1,0 +1,30 @@
+{
+  "name": "@cubereader/server",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm build && cross-env NODE_ENV=development APP_ORIGIN=http://localhost:5173 BIND_HOST=127.0.0.1 DATA_DIR=../../data node ../../scripts/with-data-lock.mjs ../../node_modules/tsx/dist/cli.mjs watch src/main.ts",
+    "build": "tsup",
+    "start": "node ../../scripts/with-data-lock.mjs dist/main.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@cubereader/shared": "workspace:*",
+    "@hono/node-server": "2.1.1",
+    "better-sqlite3": "13.0.3",
+    "busboy": "1.6.0",
+    "drizzle-orm": "0.45.2",
+    "fast-xml-parser": "5.11.1",
+    "hono": "4.13.7",
+    "sharp": "0.35.4",
+    "yauzl": "3.4.0",
+    "zod": "4.5.4"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "9.6.0",
+    "@types/busboy": "1.5.4",
+    "@types/yauzl": "3.4.0",
+    "tsup": "8.5.1"
+  }
+}

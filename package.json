@@ -1,0 +1,45 @@
+{
+  "name": "cubereader",
+  "private": true,
+  "version": "0.2.0",
+  "releaseTag": "v0.2.0",
+  "type": "module",
+  "packageManager": "pnpm@11.0.9",
+  "engines": {
+    "node": ">=22.12.0",
+    "pnpm": ">=11.0.0"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env node_modules/concurrently/dist/bin/index.js -k -n api,web \"pnpm --filter @cubereader/server dev\" \"pnpm --filter @cubereader/web dev\"",
+    "start": "node --env-file-if-exists=.env scripts/with-data-lock.mjs apps/server/dist/main.js",
+    "maintenance": "node --env-file-if-exists=.env scripts/with-data-lock.mjs apps/server/dist/maintenance.js",
+    "build": "pnpm --filter @cubereader/server build && pnpm --filter @cubereader/web build",
+    "build:android-reader": "pnpm --filter @cubereader/web build:android-reader",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "pnpm -r typecheck && tsc -p tsconfig.tools.json --noEmit",
+    "test": "pnpm build && vitest run",
+    "test:e2e": "pnpm --filter @cubereader/server build && pnpm --filter @cubereader/web exec vite build --mode reader-test && playwright test",
+    "test:container": "playwright test --config playwright.container.config.ts",
+    "preview:https": "node --env-file-if-exists=.env scripts/https-preview.mjs",
+    "fixtures": "tsx scripts/generate-fixtures.ts",
+    "inspect:epub": "tsx scripts/inspect-epub.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.10.0",
+    "typescript-eslint": "8.69.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.12.0",
+    "prettier": "3.9.6",
+    "vitest": "5.0.0",
+    "@playwright/test": "1.63.0",
+    "concurrently": "10.0.5",
+    "cross-env": "10.1.0",
+    "tsx": "4.23.13",
+    "fflate": "0.8.3",
+    "fake-indexeddb": "6.2.5",
+    "@types/node": "22.20.1",
+    "typescript": "5.9.3"
+  }
+}

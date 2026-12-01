@@ -1,0 +1,152 @@
+name: Docker release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag to retry, for example v0.01
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-release-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: Validate release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      image: ${{ steps.release.outputs.image }}
+      tag: ${{ steps.release.outputs.tag }}
+      sha: ${{ steps.release.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
+          persist-credentials: false
+      - name: Validate release metadata
+        id: release
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('node:fs');
+            const { execFileSync } = require('node:child_process');
+            const tag = context.payload.release?.tag_name ?? context.payload.inputs?.tag;
+            if (!/^v\d+\.\d+(?:\.\d+)?(?:-[a-zA-Z0-9][a-zA-Z0-9.-]*)?$/.test(tag) || tag.length > 128) {
+              throw new Error('Release tag must be a Docker-compatible version, for example v0.01 or v1.2.3.');
+            }
+            const root = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            if (root.releaseTag !== tag) throw new Error('Release tag does not match package.json releaseTag.');
+            for (const file of ['apps/server/package.json', 'apps/web/package.json', 'packages/shared/package.json']) {
+              if (JSON.parse(fs.readFileSync(file, 'utf8')).version !== root.version) {
+                throw new Error(`Package version differs from the root manifest: ${file}`);
+              }
+            }
+            const { data: release } = await github.rest.repos.getReleaseByTag({ ...context.repo, tag });
+            if (release.draft || !release.published_at) throw new Error('Only published releases can publish images.');
+            const { data: commit } = await github.rest.repos.getCommit({ ...context.repo, ref: tag });
+            const sha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+            if (commit.sha !== sha || (context.eventName === 'release' && sha !== context.sha)) {
+              throw new Error('Release tag moved after this workflow started.');
+            }
+            core.setOutput('image', `ghcr.io/${context.repo.owner.toLowerCase()}/${context.repo.repo.toLowerCase()}`);
+            core.setOutput('tag', tag);
+            core.setOutput('sha', sha);
+
+  publish:
+    name: Publish verified amd64 image
+    needs: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ${{ needs.gate.outputs.image }}
+      RELEASE_TAG: ${{ needs.gate.outputs.tag }}
+      BUILD_REVISION: ${{ needs.gate.outputs.sha }}
+      IMAGE_SOURCE: https://github.com/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.gate.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+      - name: Check public package before publishing
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            try {
+              const { data: pkg } = await github.rest.packages.getPackageForUser({
+                package_type: 'container', package_name: context.repo.repo.toLowerCase(),
+                username: context.repo.owner,
+              });
+              if (pkg.visibility !== 'public') throw new Error(`Refusing to publish to a ${pkg.visibility} package; anonymous deployment requires public visibility.`);
+              if (pkg.repository && pkg.repository.full_name.toLowerCase() !== `${context.repo.owner}/${context.repo.repo}`.toLowerCase()) {
+                throw new Error('Existing package belongs to a different repository.');
+              }
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              core.info('No accessible existing package; GHCR creates new packages as private, so make it public before retrying if post-publish verification refuses it.');
+            }
+      - uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4.3.0
+      - name: Build release image
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          tags: |
+            ${{ env.IMAGE }}:${{ env.RELEASE_TAG }}
+            ${{ env.IMAGE }}:latest
+          build-args: BUILD_REVISION=${{ env.BUILD_REVISION }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.version=${{ env.RELEASE_TAG }}
+            org.opencontainers.image.revision=${{ env.BUILD_REVISION }}
+          cache-from: |
+            type=gha,scope=release-amd64
+            type=gha,scope=ci-amd64
+          cache-to: type=gha,mode=max,scope=release-amd64
+          provenance: false
+      - name: Run production image smoke test
+        run: |
+          node scripts/smoke-image.mjs "$IMAGE:$RELEASE_TAG" "$RELEASE_TAG" "$BUILD_REVISION"
+          test "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.source"}}' "$IMAGE:$RELEASE_TAG")" = "$IMAGE_SOURCE"
+      - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push and read back the published image
+        run: node scripts/publish-image.mjs
+      - name: Verify public package visibility
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { data: pkg } = await github.rest.packages.getPackageForUser({
+              package_type: 'container', package_name: context.repo.repo.toLowerCase(),
+              username: context.repo.owner,
+            });
+            if (pkg.visibility !== 'public') throw new Error(`Unexpected package visibility: ${pkg.visibility}; anonymous deployment requires public visibility.`);
+            if (pkg.repository && pkg.repository.full_name.toLowerCase() !== `${context.repo.owner}/${context.repo.repo}`.toLowerCase()) {
+              throw new Error('Container package belongs to a different repository.');
+            }
+            core.info(`Verified public package ${pkg.name}; image source and revision were verified before publishing.`);
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: image-release
+          path: image-release.json
+          if-no-files-found: error
+          retention-days: 90

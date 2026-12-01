@@ -1,0 +1,21 @@
+pnpm-lock.yaml
+node_modules
+dist
+data
+.local
+.claude
+.ruff_cache
+test-results
+playwright-report
+coverage
+output
+.playwright-cli
+vendor
+CubeReader 技术设计文档 v1.0.md
+tests/fixtures/epub/*.epub
+services/tts/.venv
+services/tts/.tools
+services/tts/.local
+services/tts/.pytest_cache
+services/tts/.ruff_cache
+apps/android

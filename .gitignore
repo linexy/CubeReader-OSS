@@ -1,0 +1,33 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+/data/
+.local/
+test-results/
+playwright-report/
+coverage/
+*.tsbuildinfo
+.DS_Store
+.playwright-cli/
+output/playwright/
+/image-release.json
+
+# Preserve local artifacts from the retired Kokoro service without tracking them.
+services/tts/.local/
+services/tts/.venv/
+services/tts/.tools/
+services/tts/**/__pycache__/
+
+# Android build artifacts & local signing secrets
+apps/android/.gradle/
+apps/android/.idea/
+apps/android/.kotlin/
+apps/android/local.properties
+apps/android/keystore.properties
+apps/android/build/
+apps/android/app/build/
+apps/android/app/src/main/assets/reader/
+*.jks
+*.keystore

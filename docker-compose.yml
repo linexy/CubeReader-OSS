@@ -1,0 +1,54 @@
+services:
+  reader:
+    image: ${CUBEREADER_IMAGE:-cubereader-oss:local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - '${LISTEN_ADDRESS:-127.0.0.1}:${HOST_PORT:-8787}:8787'
+    environment:
+      NODE_ENV: production
+      PORT: 8787
+      BIND_HOST: 0.0.0.0
+      DATA_DIR: /data
+      APP_ORIGIN: ${APP_ORIGIN:?Set APP_ORIGIN to the public HTTPS origin}
+      PROGRESS_SYNC_TOKEN: ${PROGRESS_SYNC_TOKEN:-}
+      APP_PASSWORD: ${APP_PASSWORD:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-300}
+      ZIP_MAX_ENTRIES: ${ZIP_MAX_ENTRIES:-10000}
+      ZIP_MAX_TOTAL_UNCOMPRESSED_MB: ${ZIP_MAX_TOTAL_UNCOMPRESSED_MB:-512}
+      ZIP_MAX_ENTRY_MB: ${ZIP_MAX_ENTRY_MB:-64}
+      ZIP_MAX_XML_MB: ${ZIP_MAX_XML_MB:-8}
+      COVER_MAX_INPUT_PIXELS: ${COVER_MAX_INPUT_PIXELS:-16000000}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      MIMO_API_KEY: ${MIMO_API_KEY:-}
+      NODE_USE_ENV_PROXY: '1'
+      HTTP_PROXY: ${CUBEREADER_PROXY_URL:-}
+      HTTPS_PROXY: ${CUBEREADER_PROXY_URL:-}
+      NO_PROXY: ${CUBEREADER_NO_PROXY:-localhost,127.0.0.1,::1},api.xiaomimimo.com,.xiaomimimo.com
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    volumes:
+      - type: bind
+        source: ${CUBEREADER_DATA_DIR:-./data}
+        target: /data
+        bind:
+          create_host_path: false
+    user: '${PUID:-1000}:${PGID:-1000}'
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ['CMD', 'node', '/app/scripts/healthcheck.mjs']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
